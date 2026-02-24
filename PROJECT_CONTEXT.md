@@ -3,39 +3,52 @@
 Last updated: 2026-02-24
 
 ## What This Is
-Web-based terminal-roguelite. You are a sysadmin inside a server, hunting rogue processes. Terminal UI, box-drawing map, ps/top process list, signal-based combat.
+Web-based terminal roguelite. You are a sysadmin process inside a corrupted server, navigating filesystem rooms and fighting rogue processes with Unix signals.
 
 ## Current State (Playable Prototype)
 - Stack: Vite + React + TypeScript.
-- UI: terminal layout with map, process list, log, stats.
+- UI: terminal layout with map, process list, log, and stats.
 - Movement: arrows / hjkl, wait with `.`.
-- Targeting: cycle with `Tab` or `n`, target marked in process list and on map.
+- Targeting: cycle with `Tab` or `n`.
 - Signals:
   - `1` SIGINT
   - `2` SIGSTOP
   - `3` SIGKILL (cooldown shown as `KILL`)
   - `4` SIGTERM
   - `5` SIGHUP
-- Command palette: `:` then type `sigint [pid]`, `sigkill [pid]`, `sigstop [pid]`, `sigterm [pid]`, `sighup [pid]`.
-- Signal targeting: line-of-sight (same row/column, walls block). If a target is set, signals prefer it.
-- Enemy states: R/S/T/Z/D. R/S respond to signals; T/Z/D ignore in current prototype.
-- Basic AI: enemies approach player, attack if adjacent.
+- Command palette: `:` then `sigint [pid]`, `sigkill [pid]`, `sigstop [pid]`, `sigterm [pid]`, `sighup [pid]`.
+- Signal targeting: line-of-sight (same row/column; walls block). Explicit target PID is preferred when valid.
+- Enemy states in prototype: `R/S/T/Z/D` with current signal interactions implemented.
 
-## Key Files
-- `src/App.tsx`: main UI + input + tick loop + signal logic.
-- `src/game.ts`: map generation + process list rendering.
-- `src/types.ts`: shared types.
-- `src/styles.css`: terminal aesthetic.
+## Architecture (Refactored)
+Game logic is now split from React presentation.
 
-## How To Run
+- `src/engine/initialState.ts`
+  - Initial game state bootstrap.
+- `src/engine/state.ts`
+  - Input reducer, tick progression, enemy turn updates, command routing.
+- `src/engine/combat.ts`
+  - Signal resolution, LOS targeting, PID-targeted signal commands.
+- `src/ui/InputHandler.tsx`
+  - Keyboard input and command-mode handling.
+- `src/ui/render.ts`
+  - Map and stats string rendering helpers.
+- `src/App.tsx`
+  - Thin container wiring state + engine + UI.
+
+## Run / Build
 - `npm install`
 - `npm run dev`
+- `npm run build`
+
+## Recent Git
+- Latest pushed commit: `b1907ac`
+- Summary: split game into engine and ui modules; extracted combat logic to `engine/combat.ts`.
 
 ## Known Gaps / Next Steps
-- Add help overlay (`?`) and signal/state table.
-- Implement full signal/state interactions (Z parent kill, D requires tools, etc.).
-- Add tool system (strace, kill, pkill, ulimit) and FD inventory.
-- Add real floor generation for `/tmp`.
-- Replace random AI with deterministic tick scheduling.
-- Add death screen + tombstone.
-
+- Add game modes (`MainMenu`, `Exploring`, `Combat`, `Dead`, `Victory`) similar to Rust version.
+- Port tree-based procedural floor generation from Rust reference.
+- Add help overlay (`?`) with control + signal/state table.
+- Expand signal/state mechanics (zombie parent dependency, D-state special handling).
+- Add tool system and FD resource gameplay.
+- Add death report/tombstone screen.
