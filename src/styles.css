@@ -1,0 +1,148 @@
+:root {
+  --bg: #0b0c0f;
+  --bg-2: #0a0a07;
+  --fg: #f6c453;
+  --fg-dim: #caa23e;
+  --accent: #ffdd88;
+  --panel: #0f1014;
+  --line: #2a2418;
+  --glow: rgba(255, 202, 90, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: radial-gradient(circle at 20% 20%, #141015, #0b0c0f 55%, #08090b 100%);
+  color: var(--fg);
+  font-family: "IBM Plex Mono", "Space Mono", "Menlo", monospace;
+}
+
+#root {
+  height: 100%;
+}
+
+#app {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.terminal {
+  width: min(1200px, 92vw);
+  height: min(780px, 86vh);
+  background: linear-gradient(180deg, var(--bg), var(--bg-2));
+  border: 1px solid #2b2417;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6), 0 0 80px var(--glow);
+  position: relative;
+  padding: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  grid-template-rows: 1.6fr 1fr;
+  gap: 12px;
+  height: 100%;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  position: relative;
+  padding: 10px 12px 12px 12px;
+  overflow: hidden;
+}
+
+.panel-title {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--fg-dim);
+}
+
+.map {
+  font-size: 16px;
+  line-height: 1.15;
+  white-space: pre;
+  padding-top: 24px;
+}
+
+.processes,
+.log,
+.stats {
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: pre;
+  padding-top: 26px;
+}
+
+.log pre {
+  height: calc(100% - 10px);
+  overflow: hidden;
+  margin: 0;
+}
+
+.command-line {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  color: var(--fg-dim);
+  font-size: 14px;
+}
+
+pre {
+  margin: 0;
+}
+
+.scanlines {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.08),
+    rgba(0, 0, 0, 0.08) 1px,
+    rgba(255, 255, 255, 0.01) 2px,
+    rgba(255, 255, 255, 0.01) 3px
+  );
+  mix-blend-mode: soft-light;
+  opacity: 0.7;
+}
+
+.vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
+}
+
+.input-capture {
+  position: absolute;
+  inset: 0;
+  outline: none;
+}
+
+@media (max-width: 900px) {
+  .terminal {
+    height: auto;
+    padding: 10px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .map {
+    min-height: 300px;
+  }
+}
