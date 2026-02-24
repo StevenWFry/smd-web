@@ -48,3 +48,5 @@ export type InputAction =
   | { type: "wait" }
   | { type: "signal"; signal: "SIGINT" | "SIGKILL" | "SIGSTOP" | "SIGTERM" | "SIGHUP" }
   | { type: "target-next" };
+
+export type Signal = Extract<InputAction, { type: "signal" }>["signal"];
